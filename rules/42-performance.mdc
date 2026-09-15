@@ -1,0 +1,17 @@
+---
+description: Core Web Vitals, шрифты, третьи скрипты, анимации
+globs: "**/*.{html,css,scss,js,ts,jsx,tsx,vue,svelte,astro,mdx}"
+alwaysApply: false
+---
+
+# Производительность
+
+- Ориентиры Core Web Vitals (web.dev): LCP ≤ 2.5 с, INP ≤ 200 мс, CLS ≤ 0.1 на 75-м перцентиле. Смотри **mobile** как основной сигнал (mobile-first indexing), desktop — отдельно, не вместо.
+- Не блокируй первый рендер тяжёлым JS. Скрипты — `type="module"`, `defer` или `async` по смыслу.
+- Шрифты: `font-display: swap` (или эквивалент), fallback с похожей метрикой, не вспышка невидимого текста надолго.
+- Третьи скрипты (аналитика, чаты, виджеты) — не в критическом пути без нужды, грузи после согласия если это трекеры.
+- `scroll` / `resize` / частый `input` — debounce или throttle.
+- Анимируй `transform` и `opacity`, не `top` / `left` / `width` / `height`. Не крути постоянно `box-shadow` и `filter`. `will-change: transform` только на реально анимируемых узлах (см. antigravity-design-expert).
+- Длинные списки — не рендерь тысячи узлов сразу, если есть виртуализация или пагинация в проекте.
+- Не лениво грузи LCP. Не раздувай DOM ради декора.
+- Проверяй **production**-сборку, не dev. Пороги как выше; в лаборатории TBT — прокси INP. CI-гейт и `lighthouserc` — `skills/frontend-lighthouse/SKILL.md`. Не ставь Lighthouse CI, пока пользователь не просил пайплайн.

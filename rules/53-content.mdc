@@ -1,0 +1,15 @@
+---
+description: Статьи и блог — факты, schema, GEO, пайплайн blog-author
+globs: "**/*.{md,mdx,html}"
+alwaysApply: false
+---
+
+# Контент и блог
+
+- Пайплайн: `skills/blog-author/SKILL.md`. Факты — `skills/blog-author/project-facts.md` и код сайта.
+- Не выдумывай метрики, отзывы, функции, код встраивания.
+- Сначала смысл, потом ключи. Связный текст и humanize до публикации.
+- Schema — `31-semantic-seo.mdc` + `skills/seo-aeo-schema-generator/SKILL.md`. Тексты — `52-copy.mdc` и `avoid-ai-writing.mdc`.
+- Цитируемость для AI-поиска — `skills/seo-geo/SKILL.md`. Не подменяй факты «оптимальными 134 словами».
+- Языки — только те, что сайт отдаёт. RU — `skills/blog-author/ru-locale-style.md`.
+- Кастомная 404 и chrome на листинге блога те же, что на сайте.

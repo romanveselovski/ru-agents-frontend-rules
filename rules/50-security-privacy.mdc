@@ -1,0 +1,18 @@
+---
+description: XSS, eval, секреты, трекеры, cookies, noopener
+globs: "**/*.{html,css,scss,js,ts,jsx,tsx,vue,svelte,astro,mdx}"
+alwaysApply: false
+---
+
+# Безопасность и приватность (фронт)
+
+- Не вставляй неэкранированный HTML из API, query, markdown без санитайза. Предпочитай текст. Запрещены `eval`, `new Function`, `innerHTML` с недоверенным.
+- Секреты, ключи админки, приватные токены — не в клиентский бандл и не в публичный репозиторий.
+- Сайт по HTTPS. Смешанный контент не подключай.
+- `target="_blank"` всегда с `rel="noopener noreferrer"`.
+- Трекеры и маркетинговые пиксели не грузи до согласия, если сайт собирает согласие.
+- Cookies: не предлагай паттерны без `Secure`, `HttpOnly` (для сессии), `SameSite`. Не клади сессию в `localStorage`, если достаточно cookie.
+- Не включай JSONP. Не клади приватные данные в публичные JS-файлы.
+- Пользовательский контент в атрибутах и URL тоже экранируй (XSS в href/src).
+- CSP — второй слой, не замена экранированию. Предпочитай header; `frame-ancestors` вместо устаревшего X-Frame-Options как единственной защиты. Не предлагай `unsafe-inline` / `unsafe-eval` без нужды.
+- Внешние скрипты с CDN — Subresource Integrity, если URL фиксирован.

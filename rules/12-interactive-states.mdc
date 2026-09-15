@@ -1,0 +1,17 @@
+---
+description: Hover, pointer, focus-visible, disabled; исключение для логотипа
+globs: "**/*.{html,css,scss,js,ts,jsx,tsx,vue,svelte,astro,mdx}"
+alwaysApply: false
+---
+
+# Интерактивные состояния
+
+- Всё кликабельное (кнопки, ссылки-кнопки, карточки-ссылки, иконки-кнопки, кастомные контролы): видимый hover, `cursor: pointer` и видимое **прожатие** (`:active` / pressed). Без прожатия кнопку не считай готовой.
+- На таче и узкой вёрстке hover может не быть. Обязателен отклик на нажатие: `:active` и/или pressed на pointerdown. Не снимай `-webkit-tap-highlight-color` в `transparent`, пока нет своего pressed.
+- Исключение — логотип: только `cursor: pointer`, без hover. Если лого — ссылка (не главная), лёгкий pressed допустим, без hover-эффекта.
+- Клавиатурный фокус обязателен. Не снимай `outline` без видимой замены (`:focus-visible`).
+- `:hover` не заменяет `:focus-visible`. Состояния различимы.
+- Disabled: пониженная контрастность, `cursor: not-allowed`, нет hover как у активного, нет клика. Для ссылок не используй `disabled` — убери `href` или не рендерь ссылку.
+- Drag: `grab` / `grabbing`. Ждущее действие: не вешай `wait` на всю страницу дольше необходимости.
+- Hit-area не меньше 24×24 CSS px. Ориентир Material — **48×48**. Не полагайся на крошечную иконку. Полный набор состояний — `16-ux.mdc`.
+- Смена hover/focus/active не мгновенная: переход ≥ 0.3s ease-out, кроме логотипа (у него по-прежнему нет hover). Motion-система — `skills/antigravity-design-expert/SKILL.md`.
